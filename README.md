@@ -47,9 +47,12 @@ flowchart TD
 
 ## 📸 Workflow Walkthrough
 
-1. **Silent Error Detection:** Open any AutoDock Vina configuration file or molecular viewer. BioScreen Sentinel detects the target PDB ID (`1HSG`), calculates 3D drift from the active site, and flags `.pdb` format or missing flags in the floating corner HUD.
-2. **1-Click Autonomous Patching:** Click **`⚡ AUTO-PATCH CONFIG`** on the HUD to automatically repair file extensions, inject the true active-site coordinates (`13.07, 22.47, 5.56`), and set `exhaustiveness = 8`.
-3. **3D Grid-Box Verification:** Click **`🧊 3D POCKET VIEW`** to inspect the 3D protein structure and verify that your docking search cube is locked directly onto the binding pocket.
+1. **Silent Error Detection:** Open any AutoDock Vina configuration file or molecular viewer. BioScreen Sentinel detects the target PDB ID (`1HSG`), calculates 3D drift from the active site, and flags `.pdb` format or missing flags in the floating corner HUD.<img width="1919" height="1037" alt="s1" src="https://github.com/user-attachments/assets/688766a5-536d-4206-9a56-67f905eadbf0" />
+
+2. **1-Click Autonomous Patching:** Click **`⚡ AUTO-PATCH CONFIG`** on the HUD to automatically repair file extensions, inject the true active-site coordinates (`13.07, 22.47, 5.56`), and set `exhaustiveness = 8`.<img width="1919" height="1032" alt="s2" src="https://github.com/user-attachments/assets/7a455a6a-8312-478e-8520-cd1153bb47a4" />
+
+3. **3D Grid-Box Verification:** Click **`🧊 3D POCKET VIEW`** to inspect the 3D protein structure and verify that your docking search cube is locked directly onto the binding pocket.<img width="1919" height="1029" alt="s3" src="https://github.com/user-attachments/assets/44c798c0-8cf0-461b-b7e6-cf86796aadbc" />
+
 
 ---
 

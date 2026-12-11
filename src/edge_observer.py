@@ -2,7 +2,6 @@ from typing import Any, Optional
 import mss
 from PIL import Image
 import imagehash
-import pygetwindow as gw  # type: ignore
 
 class EdgeObserver:
     def __init__(self, hash_threshold: int = 1) -> None:

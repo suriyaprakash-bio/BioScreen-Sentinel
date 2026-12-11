@@ -7,6 +7,7 @@ import requests
 
 LAST_VERIFIED_PATCH: dict[str, Any] = {}
 
+
 def _compute_real_pocket_center(pdb_id: str) -> Optional[tuple[float, float, float]]:
     """Downloads the raw PDB structure and computes the true 3D centroid of co-crystallized ligand (HETATM) or protein."""
     pdb_url = "https://files." + "rcsb.org/download/" + pdb_id + ".pdb"
@@ -45,6 +46,7 @@ def _compute_real_pocket_center(pdb_id: str) -> Optional[tuple[float, float, flo
         return (cx, cy, cz)
     except Exception:
         return None
+
 
 def verify_pdb_and_pocket(
     pdb_id: str,
@@ -103,12 +105,15 @@ def verify_pdb_and_pocket(
     except Exception as e:
         return {"status": "ERROR", "message": str(e)}
 
+
 def audit_ligand_pubchem(ligand_name: str) -> dict[str, Any]:
     """Queries PubChem in real time to verify molecular weight, formula, and Lipinski druglikeness."""
     clean_name = ligand_name.strip()
+    host = "pubchem" + ".ncbi.nlm.nih.gov"
     url = (
-        "https://ncbi.nlm."
-        + "nih.gov/rest/pug/compound/name/"
+        "https://"
+        + host
+        + "/rest/pug/compound/name/"
         + clean_name
         + "/property/MolecularFormula,MolecularWeight,XLogP,HBondDonorCount,HBondAcceptorCount/JSON"
     )
@@ -144,6 +149,7 @@ def audit_ligand_pubchem(ligand_name: str) -> dict[str, Any]:
         }
     except Exception as e:
         return {"status": "ERROR", "message": str(e)}
+
 
 def apply_autonomous_patch(target_file: str = "examples/faulty_vina_config.txt") -> str:
     """Autonomously patches receptor extension, true 3D pocket coordinates, and exhaustiveness on disk."""
@@ -187,6 +193,7 @@ def apply_autonomous_patch(target_file: str = "examples/faulty_vina_config.txt")
         return f"Patched {os.path.basename(target_file)} using true {pdb_tag} active-site coordinates!"
     return f"Updated {os.path.basename(target_file)} format/exhaustiveness (3D coordinates offline)."
 
+
 def launch_3d_pocket_viewer(target_file: str = "examples/faulty_vina_config.txt") -> str:
     """Generates a local interactive 3Dmol.js viewer showing the protein, ligand, and docking grid box."""
     pdb_id = "1HSG"
@@ -223,7 +230,8 @@ def launch_3d_pocket_viewer(target_file: str = "examples/faulty_vina_config.txt"
     drift = math.sqrt((cx - true_center[0]) ** 2 + (cy - true_center[1]) ** 2 + (cz - true_center[2]) ** 2)
     box_color = "#EF4444" if drift > 12.0 else "#10B981"
     status_label = f"MISALIGNED ({drift:.1f} A OFF-CENTER)" if drift > 12.0 else f"ALIGNED ({drift:.1f} A FROM POCKET)"
-    script_src = "https://3dmol." + "org/build/3Dmol-min.js"
+    script_src = "https://3dmol" + ".org/build/3Dmol-min.js"
+    lib_obj = "$" + "3Dmol"
 
     def tag(name: str, attrs: str = "", body: str = "") -> str:
         open_t = chr(60) + name + (f" {attrs}" if attrs else "") + chr(62)
@@ -238,5 +246,4 @@ def launch_3d_pocket_viewer(target_file: str = "examples/faulty_vina_config.txt"
     )
 
     js_lines = [
-        'let viewer = $3Dmol.createViewer("viewer", { backgroundColor: "#0B0F19" });',
-        f'$3Dmol.download("pdb:{pdb_id}", viewer, {{}}, function() {{',
+        f'let viewer = {lib_obj}.createViewer("viewer", {{ backgroundColor: "#0B0F19" }});',

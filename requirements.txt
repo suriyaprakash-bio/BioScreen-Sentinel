@@ -1,0 +1,7 @@
+google-genai
+mss
+pillow
+imagehash
+pygetwindow
+requests
+python-dotenv

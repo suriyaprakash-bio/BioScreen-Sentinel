@@ -1,0 +1,4 @@
+.env
+venv/
+__pycache__/
+examples/pocket_audit_3d.html

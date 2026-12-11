@@ -78,7 +78,7 @@ BioScreen-Sentinel/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com
+git clone https://github.com/suriyaprakash-bio/BioScreen-Sentinel.git
 cd BioScreen-Sentinel
 ```
 

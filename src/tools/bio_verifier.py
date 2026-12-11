@@ -182,8 +182,10 @@ def apply_autonomous_patch(target_file: str = "examples/faulty_vina_config.txt")
     with open(target_file, "w", encoding="utf-8") as f:
         f.write(content)
 
-    pdb_tag = LAST_VERIFIED_PATCH.get("pdb_id", "target")
-    return f"Patched {os.path.basename(target_file)} using true {pdb_tag} active-site coordinates!"
+    if LAST_VERIFIED_PATCH:
+        pdb_tag = LAST_VERIFIED_PATCH.get("pdb_id", "target")
+        return f"Patched {os.path.basename(target_file)} using true {pdb_tag} active-site coordinates!"
+    return f"Updated {os.path.basename(target_file)} format/exhaustiveness (3D coordinates offline)."
 
 def launch_3d_pocket_viewer(target_file: str = "examples/faulty_vina_config.txt") -> str:
     """Generates a local interactive 3Dmol.js viewer showing the protein, ligand, and docking grid box."""
@@ -238,26 +240,3 @@ def launch_3d_pocket_viewer(target_file: str = "examples/faulty_vina_config.txt"
     js_lines = [
         'let viewer = $3Dmol.createViewer("viewer", { backgroundColor: "#0B0F19" });',
         f'$3Dmol.download("pdb:{pdb_id}", viewer, {{}}, function() {{',
-        '  viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.85 } });',
-        '  viewer.setStyle({ hetflag: true, resn: ["HOH", "WAT"], invert: true }, { stick: { colorscheme: "greenCarbon", radius: 0.25 } });',
-        f'  viewer.addBox({{ center: {{ x: {cx}, y: {cy}, z: {cz} }}, dimensions: {{ w: {sx}, h: {sy}, d: {sz} }}, color: "{box_color}", opacity: 0.45, wireframe: true }});',
-        "  viewer.zoomTo();",
-        "  viewer.render();",
-        "});",
-    ]
-    js_code = "\n".join(js_lines)
-
-    head_html = tag("head", "", tag("title", "", f"BioScreen Sentinel - 3D Audit ({pdb_id})") + tag("script", f'src="{script_src}"') + tag("style", "", css))
-    hud_inner = (
-        tag("div", 'style="font-size:12px; color:#9CA3AF; font-weight:bold;"', "BIOSCREEN SENTINEL - LIVE 3D POCKET AUDIT")
-        + tag("div", 'style="font-size:18px; font-weight:bold; margin:4px 0;"', f"Target: {pdb_id} | Box: " + tag("span", f'style="color:{box_color}"', status_label))
-        + tag("div", 'style="font-size:13px; color:#D1D5DB;"', f"Grid Center: ({cx}, {cy}, {cz}) | True Pocket: {list(true_center)}")
-    )
-    body_html = tag("body", "", tag("div", 'id="hud"', hud_inner) + tag("div", 'id="viewer"') + tag("script", "", js_code))
-    full_html = tag("html", "", head_html + body_html)
-
-    out_path = os.path.abspath("examples/pocket_audit_3d.html")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(full_html)
-    webbrowser.open(f"file:///{out_path}")
-    return f"Opened 3D pocket audit ({status_label})"
